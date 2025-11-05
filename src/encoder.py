@@ -128,5 +128,5 @@ if __name__ == '__main__':
     print(f"Decoded: {decoded}")
     
     # Verify round-trip
-    # assert decoded == text
-    # print("Round-trip test passed!")
+    assert decoded == text
+    print("Round-trip test passed!")
