@@ -40,31 +40,31 @@ def round_trip_test(text):
     return f"{encoded}", f"{decoded}", success
 
 # Gradio interface
-with gr.Blocks(theme=gr.themes.Base(primary_hue="slate", secondary_hue="slate")) as demo:
+with gr.Blocks(theme=gr.themes.Base(primary_hue="stone", secondary_hue="stone")) as demo:
     gr.Markdown("# Hindi BPE Tokenizer")
     
     with gr.Tab("Encode/Decode"):
         with gr.Row():
             with gr.Column():
-                text_input = gr.Textbox(label="Enter Hindi Text to Encode")
+                text_input = gr.Textbox(label="Enter Hindi Text to Encode", lines=3)
                 encode_button = gr.Button("Encode")
-                encoded_output = gr.Textbox(label="Encoded Token IDs", interactive=False, show_copy_button=True)
+                encoded_output = gr.Textbox(label="Encoded Token IDs", interactive=False, show_copy_button=True, lines=3)
             with gr.Column():
-                ids_input = gr.Textbox(label="Enter Token IDs to Decode (comma-separated)")
+                ids_input = gr.Textbox(label="Enter Token IDs to Decode (comma-separated)", lines=3)
                 decode_button = gr.Button("Decode")
-                decoded_output = gr.Textbox(label="Decoded Text", interactive=False, show_copy_button=True)
-        
+                decoded_output = gr.Textbox(label="Decoded Text", interactive=False, show_copy_button=True, lines=3)
+
         encode_button.click(encode_text, inputs=text_input, outputs=encoded_output)
         decode_button.click(decode_text, inputs=ids_input, outputs=decoded_output)
 
     with gr.Tab("Round-trip"):
         with gr.Row():
             with gr.Column():
-                round_trip_input = gr.Textbox(label="Enter Hindi Text for Round-trip Test")
+                round_trip_input = gr.Textbox(label="Enter Hindi Text for Round-trip Test", lines=3)
                 round_trip_button = gr.Button("Run Test")
             with gr.Column():
-                round_trip_encoded_output = gr.Textbox(label="Encoded", interactive=False, show_copy_button=True)
-                round_trip_decoded_output = gr.Textbox(label="Decoded", interactive=False, show_copy_button=True)
+                round_trip_encoded_output = gr.Textbox(label="Encoded", interactive=False, lines=3)
+                round_trip_decoded_output = gr.Textbox(label="Decoded", interactive=False, lines=3)
                 round_trip_status = gr.Markdown("")
 
         round_trip_button.click(
