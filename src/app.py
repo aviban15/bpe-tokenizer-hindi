@@ -57,7 +57,7 @@ with gr.Blocks(theme=gr.themes.Base(primary_hue="slate", secondary_hue="slate"))
         encode_button.click(encode_text, inputs=text_input, outputs=encoded_output)
         decode_button.click(decode_text, inputs=ids_input, outputs=decoded_output)
 
-    with gr.Tab("Round-trip Test"):
+    with gr.Tab("Round-trip"):
         with gr.Row():
             with gr.Column():
                 round_trip_input = gr.Textbox(label="Enter Hindi Text for Round-trip Test")
@@ -75,12 +75,17 @@ with gr.Blocks(theme=gr.themes.Base(primary_hue="slate", secondary_hue="slate"))
 
     gr.Examples(
         examples=[
-            ["यह एक परीक्षण वाक्य है।"],
-            ["आज मौसम बहुत अच्छा है।"],
-            ["मटरू की बिजली का मंडोला"]
+            "यह एक परीक्षण वाक्य है।",
+            "आज मौसम बहुत अच्छा है।",
+            "बिल गेट्स के पिता बिल गेट्स सीनियर थे",
+            "मटरू की बिजली का मंडोला"
         ],
-        inputs=[text_input, round_trip_input]
+        inputs=text_input
     )
+
+    def update_round_trip_input(text):
+        return text
+    text_input.change(update_round_trip_input, inputs=text_input, outputs=round_trip_input)
 
 if __name__ == "__main__":
     demo.launch()
