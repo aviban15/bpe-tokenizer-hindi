@@ -12,6 +12,9 @@ wheels/
 # macOS files
 .DS_Store
 
+# UV lock file
+uv.lock
+
 # Data files
 data/
 
