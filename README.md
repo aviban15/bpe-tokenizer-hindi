@@ -5,8 +5,8 @@ A Byte Pair Encoding (BPE) tokenizer specifically designed for Hindi text proces
 ## 📊 Model Statistics
 
 - **Training Data**: 5M characters from IITB Hindi monolingual corpus
-- **Vocabulary Size**: 4,500 total tokens
-- **Compression Ratio**: 8.74x (pre/post-merge tokens)
+- **Vocabulary Size**: 5,200 total tokens
+- **Compression Ratio**: 9.04x (pre/post-merge tokens)
 - **Character Set**: Devanagari script (Hindi)
 - **Special Tokens**: Hindi punctuation (।), Devanagari numerals (०-९)
 
@@ -90,7 +90,7 @@ r"""
 
 1. **Data Preprocessing**: 5M characters filtered from IITB Hindi corpus
 2. **Tokenization**: Regex-based chunking into meaningful units
-3. **BPE Training**: 4,244 merge operations (4,500 - 256 base tokens)
+3. **BPE Training**: 4,944 merge operations (5,200 - 256 base tokens)
 4. **Model Export**: Saved as JSON merges and BPE vocabulary
 
 ### Model Files
